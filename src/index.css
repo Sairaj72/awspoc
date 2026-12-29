@@ -1,0 +1,354 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ==========================================================================
+   TicketDesk — Pure Neobrutalism Design System Tokens
+   ========================================================================== */
+
+:root {
+  /* Core Palette */
+  --td-canvas: #F7F3E8;
+  --td-surface: #FFFFFF;
+  --td-surface-muted: #EFEADF;
+  --td-surface-hover: #FFF8D6;
+  --td-ink: #111111;
+  --td-ink-secondary: #404040;
+  --td-ink-muted: #5C5B56;
+  --td-border: #111111;
+
+  /* Strategic High-Contrast Accents */
+  --td-yellow: #FFE14D;
+  --td-yellow-dark: #F2CE1B;
+  --td-cobalt: #2563EB;
+  --td-cobalt-dark: #1D4ED8;
+  --td-orange: #FF6B35;
+  --td-lime: #B8F36A;
+  --td-sky: #93D5FF;
+  --td-danger: #E53935;
+  --td-danger-soft: #FFE4E1;
+  --td-success: #15803D;
+  --td-success-soft: #E0F9C5;
+  --td-warning: #B45309;
+  --td-warning-soft: #FFF1B8;
+
+  /* Geometry & Borders */
+  --td-bw-thin: 2px;
+  --td-bw-base: 2.5px;
+  --td-bw-bold: 3px;
+  --td-radius: 4px;
+  --td-radius-sm: 3px;
+
+  /* Hard-Offset Shadows */
+  --td-shadow-xs: 2px 2px 0px var(--td-border);
+  --td-shadow-sm: 3px 3px 0px var(--td-border);
+  --td-shadow-md: 5px 5px 0px var(--td-border);
+  --td-shadow-lg: 7px 7px 0px var(--td-border);
+
+  /* Typography */
+  --td-font-display: 'Bricolage Grotesque', system-ui, -apple-system, sans-serif;
+  --td-font-body: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  --td-font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+
+  /* Motion */
+  --td-ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --td-duration: 140ms;
+}
+
+.dark {
+  --td-canvas: #161616;
+  --td-surface: #222222;
+  --td-surface-muted: #2B2B29;
+  --td-surface-hover: #2E2C22;
+  --td-ink: #F7F3E8;
+  --td-ink-secondary: #DCD7CA;
+  --td-ink-muted: #B0AA9B;
+  --td-border: #0A0A0A;
+  --td-yellow: #FFE14D;
+  --td-yellow-dark: #F2CE1B;
+  --td-cobalt: #3B82F6;
+  --td-cobalt-dark: #2563EB;
+  --td-danger-soft: #3D1F1D;
+  --td-success-soft: #1F3519;
+  --td-warning-soft: #382F16;
+}
+
+@layer base {
+  html {
+    font-family: var(--td-font-body);
+    background-color: var(--td-canvas);
+    color: var(--td-ink);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background-color: var(--td-canvas);
+    background-image: radial-gradient(color-mix(in srgb, var(--td-ink) 8%, transparent) 1px, transparent 1px);
+    background-size: 20px 20px;
+    color: var(--td-ink);
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--td-font-display);
+    text-wrap: balance;
+    letter-spacing: -0.025em;
+  }
+
+  code, pre, .font-mono {
+    font-family: var(--td-font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--td-cobalt);
+    outline-offset: 2px;
+  }
+}
+
+/* ==========================================================================
+   Reusable Neobrutalist Primitives
+   ========================================================================== */
+
+@layer components {
+.nb-card {
+  background-color: var(--td-surface);
+  border: var(--td-bw-base) solid var(--td-border);
+  border-radius: var(--td-radius);
+  box-shadow: var(--td-shadow-md);
+}
+
+.nb-card-static {
+  background-color: var(--td-surface);
+  border: var(--td-bw-base) solid var(--td-border);
+  border-radius: var(--td-radius);
+  box-shadow: var(--td-shadow-sm);
+}
+
+.nb-card-flat {
+  background-color: var(--td-surface);
+  border: var(--td-bw-thin) solid var(--td-border);
+  border-radius: var(--td-radius);
+}
+
+.nb-card-interactive {
+  background-color: var(--td-surface);
+  border: var(--td-bw-base) solid var(--td-border);
+  border-radius: var(--td-radius);
+  box-shadow: var(--td-shadow-sm);
+  transition: transform var(--td-duration) var(--td-ease), box-shadow var(--td-duration) var(--td-ease), background-color var(--td-duration) var(--td-ease);
+}
+
+.nb-card-interactive:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: var(--td-shadow-md);
+}
+
+.nb-card-interactive:active {
+  transform: translate(1px, 1px);
+  box-shadow: var(--td-shadow-xs);
+}
+
+/* Tactile Neobrutalist Buttons */
+.nb-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  font-family: var(--td-font-display);
+  font-weight: 700;
+  font-size: 0.875rem;
+  line-height: 1;
+  padding: 0.65rem 1.1rem;
+  min-height: 40px;
+  border: var(--td-bw-thin) solid var(--td-border);
+  border-radius: var(--td-radius);
+  box-shadow: var(--td-shadow-sm);
+  white-space: nowrap;
+  flex-shrink: 0;
+  cursor: pointer;
+  transition: transform var(--td-duration) var(--td-ease), box-shadow var(--td-duration) var(--td-ease), background-color var(--td-duration) var(--td-ease);
+}
+
+.nb-btn:hover:not(:disabled) {
+  transform: translate(-2px, -2px);
+  box-shadow: var(--td-shadow-md);
+}
+
+.nb-btn:active:not(:disabled) {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0px var(--td-border);
+}
+
+.nb-btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+  box-shadow: var(--td-shadow-xs);
+}
+
+.nb-btn-primary {
+  background-color: var(--td-cobalt);
+  color: #FFFFFF;
+}
+.nb-btn-primary:hover:not(:disabled) {
+  background-color: var(--td-cobalt-dark);
+}
+
+.nb-btn-accent {
+  background-color: var(--td-yellow);
+  color: #111111;
+}
+.nb-btn-accent:hover:not(:disabled) {
+  background-color: var(--td-yellow-dark);
+}
+
+.nb-btn-secondary {
+  background-color: var(--td-surface);
+  color: var(--td-ink);
+}
+.nb-btn-secondary:hover:not(:disabled) {
+  background-color: var(--td-surface-hover);
+}
+
+.nb-btn-lime {
+  background-color: var(--td-lime);
+  color: #111111;
+}
+
+.nb-btn-danger {
+  background-color: var(--td-danger);
+  color: #FFFFFF;
+}
+.nb-btn-danger:hover:not(:disabled) {
+  background-color: #C62828;
+}
+
+.nb-btn-sm {
+  font-size: 0.8125rem;
+  padding: 0.45rem 0.75rem;
+  min-height: 36px;
+  box-shadow: var(--td-shadow-xs);
+}
+
+.nb-btn-icon {
+  min-width: 40px;
+  min-height: 40px;
+  padding: 0;
+}
+
+/* Inputs, Selects & Textareas */
+.nb-input {
+  width: 100%;
+  background-color: var(--td-surface);
+  color: var(--td-ink);
+  border: var(--td-bw-thin) solid var(--td-border);
+  border-radius: var(--td-radius);
+  padding: 0.625rem 0.875rem;
+  font-size: 0.9375rem;
+  line-height: 1.45;
+  box-shadow: var(--td-shadow-xs);
+  transition: box-shadow var(--td-duration) var(--td-ease), border-color var(--td-duration) var(--td-ease), transform var(--td-duration) var(--td-ease);
+}
+
+.nb-input::placeholder {
+  color: var(--td-ink-muted);
+  opacity: 0.8;
+}
+
+.nb-input:focus {
+  outline: none;
+  border-color: var(--td-cobalt);
+  box-shadow: 3px 3px 0px var(--td-cobalt);
+}
+
+.nb-input-error {
+  border-color: var(--td-danger);
+  box-shadow: 3px 3px 0px var(--td-danger);
+}
+
+.nb-label {
+  display: block;
+  font-family: var(--td-font-display);
+  font-weight: 700;
+  font-size: 0.8125rem;
+  letter-spacing: 0.01em;
+  color: var(--td-ink);
+  margin-bottom: 0.375rem;
+}
+
+/* Tabular Figures Helper */
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Neobrutalist Structured Data Tag (status / priority only) */
+.nb-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  font-family: var(--td-font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  padding: 0.25rem 0.5rem;
+  border: 2px solid var(--td-border);
+  border-radius: var(--td-radius-sm);
+  white-space: nowrap;
+  flex-shrink: 0;
+  line-height: 1.1;
+}
+
+/* Custom Checkbox */
+.nb-checkbox {
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  border: 2px solid var(--td-border);
+  border-radius: 3px;
+  background-color: var(--td-surface);
+  cursor: pointer;
+  flex-shrink: 0;
+  display: inline-grid;
+  place-content: center;
+  box-shadow: 1.5px 1.5px 0px var(--td-border);
+}
+
+.nb-checkbox:checked {
+  background-color: var(--td-cobalt);
+}
+
+.nb-checkbox:checked::after {
+  content: '';
+  width: 9px;
+  height: 5px;
+  border-left: 2.5px solid #FFFFFF;
+  border-bottom: 2.5px solid #FFFFFF;
+  transform: rotate(-45deg) translate(0.5px, -0.5px);
+}
+
+/* Skeleton Loader */
+.nb-skeleton {
+  background: linear-gradient(90deg, var(--td-surface-muted) 25%, var(--td-surface) 50%, var(--td-surface-muted) 75%);
+  background-size: 200% 100%;
+  animation: nb-shimmer 1.4s ease-in-out infinite;
+  border: 2px solid color-mix(in srgb, var(--td-border) 25%, transparent);
+  border-radius: var(--td-radius-sm);
+}
+
+@keyframes nb-shimmer {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

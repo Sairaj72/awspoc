@@ -1,0 +1,6 @@
+{
+  "name": "TicketDesk",
+  "description": "Neobrutalist enterprise IT support ticket management platform with role-based workflows, dashboards, threaded discussions, and presigned attachment uploads.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
